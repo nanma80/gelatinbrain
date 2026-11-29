@@ -13,10 +13,73 @@ c4e9683dd09b6437c86a613cc27689ec
 1344a1b6437291ca237a85df0b5f26b2
 4c7986f20db946738ce916d32c7598b7
 
+7.12.2
+47a17acc5aa02d4fdd230339c497682f
+d0886433c89e613dc28289ed135ea1bc
+437491d6236685e30bde26bf4ca386f2
+0db946738ce916d32c6798ce31e61a0a
+
+
 === to solve ===
 
 
 === solutions ===
+7.12.3
+First, try 7.12.2 algos
+
+
+7.12.2
+Each move is a 12-cycle.
+All triangles in the same orbit
+Single rotation? unclear
+
+Try permute intuitively as much as possible first, before using 3-cycles
+
+3-cycle:
+top left corner top side -> top left corner left side -> bottom center
+[E4, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E'4],
+
+Inverted:
+[E4, A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E'4],
+
+Parity swap two triangles: top left corner left side and bottom center
+[E5, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E'3],
+
+Double rotation:
+bottom center CCW 120, affecting top left left
+[E4, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E'4, C, E5, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E'5, C'],
+
+Inverted: bottom center CW 120
+[C, E5, A'3, D, A, D', F6, C', F6, D, A', D', A, F6, C, F6, A2, E'5, C', E4, A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E'4],
+
+Special:
+top left corner, two pieces move rotate out:
+[A', E'2, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E'4, C, E5, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E'5, C', E'6, A],
+
+Inverted:
+[A', E6, C, E5, A'3, D, A, D', F6, C', F6, D, A', D', A, F6, C, F6, A2, E'5, C', E4, A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E2, A],
+
+47a17acc5aa02d4fdd230339c497682f
+d0886433c89e613dc28289ed135ea1bc
+437491d6236685e30bde26bf4ca386f2
+0db946738ce916d32c6798ce31e61a0a
+
+
+===
+backup:
+4 swaps:
+[A', D, A, D'],
+
+[A', D, A, D'],F'6,C',F6,
+[D, A', D', A],F'6,C,F6,
+
+parity:
+E,
+[[E4, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E'4],E,
+[E4, A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E'4],E]x6,
+
+
+===
 7.12.1
 Six grips
 24 pieces
