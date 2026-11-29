@@ -1,0 +1,230 @@
+http://www.brandonenright.net/cgi-bin/gb_util.pl
+use trailing comma
+
+https://github.com/Hypercubers/gelatinbrain
+https://zqjxkvby.com/permuzzle/
+https://zqjxkvby.com/permuzzle/scoreboard.php
+https://twistypuzzles.com/forum/
+
+===
+7.12.1
+42a379ca5ce16ccd5f2d394db09d623b
+c4e9683dd09b6437c86a613cc27689ec
+1344a1b6437291ca237a85df0b5f26b2
+4c7986f20db946738ce916d32c7598b7
+
+=== to solve ===
+
+
+=== solutions ===
+7.12.1
+Six grips
+24 pieces
+Two types of pieces: upward pointing triangles and downward pointing triangles
+Two types can't mix
+A single tile can rotate by itself
+
+Downward pointing 3-cycle:
+up left -> bottom center -> up right
+[D', A, B, A, B', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', B, A', B', E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', D],
+
+Inverted:
+[D', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', A', E, A, E', B, A, B', E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, E, A', E', A, B, A', B', A', D],
+
+Upward pointing 3-cycle:
+bottom right -> top center -> bottom left
+[A', D, E, D, E', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', E, D', E', B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', A],
+
+Inverted:
+[A', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', D', B, D, B', E, D, E', B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, B, D', B', D, E, D', E', D', A],
+
+========
+Downward rotation:
+bottom center CCW 120, affecting top right
+[D, C', B', E', B, E, B', E', B, E, B', E', B, E, B', E', B, E, B', E', B, E, C', B', F, B, C, E', B', E, B, E', B', E, B, E', B', E, B, E', B', E, B, E', B', E, B, C', B', F', B, C', D'],
+
+Inverted: bottom center CW 120
+[D, C, B', F, B, C, B', E', B, E, B', E', B, E, B', E', B, E, B', E', B, E, B', E', B, E, C', B', F', B, C, E', B', E, B, E', B', E, B, E', B', E, B, E', B', E, B, E', B', E, B, C, D'],
+
+Upward rotation:
+top center CCW 120, affecting bottom left
+[A, F', E', B', E, B, E', B', E, B, E', B', E, B, E', B', E, B, E', B', E, B, F', E', C, E, F, B', E', B, E, B', E', B, E, B', E', B, E, B', E', B, E, B', E', B, E, F', E', C', E, F', A'],
+
+Inverted: top center CW 120
+[A, F, E', C, E, F, E', B', E, B, E', B', E, B, E', B', E, B, E', B', E, B, E', B', E, B, F', E', C', E, F, B', E', B, E, B', E', B, E, B', E', B, E, B', E', B, E, B', E', B, E, F, A'],
+
+====
+Parity: single rotation:
+Downward: bottom center CCW 120:
+[D', E, A, F, E, C, A, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, A', C', E', F', A', E', D, C, B, F, D, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, D', F', B', C', D', C', E, A, F, E, C, A, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, A', C', E', F', A', E', D, C, B, F, D, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, D', F', B', C', D', C', E, A, F, E, C, A, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, A', C', E', F', A', E', D, C, B, F, D, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, D', F', B', C', D', C', E, A, F, E, C, A, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, A', C', E', F', A', E', D, C, B, F, D, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, D', F', B', C', D', C', D],
+
+Inverted: bottom center CW 120:
+[D', C, D, C, B, F, D, E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', D', F', B', C', D', E, A, F, E, C, A, B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', A', C', E', F', A', E', C, D, C, B, F, D, E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', D', F', B', C', D', E, A, F, E, C, A, B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', A', C', E', F', A', E', C, D, C, B, F, D, E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', D', F', B', C', D', E, A, F, E, C, A, B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', A', C', E', F', A', E', C, D, C, B, F, D, E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', D', F', B', C', D', E, A, F, E, C, A, B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', A', C', E', F', A', E', D],
+
+Upward:
+top center CCW 120
+[A', B, D, C, B, F, D, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, D', F', B', C', D', B', A, F, E, C, A, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, A', C', E', F', A', F', B, D, C, B, F, D, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, D', F', B', C', D', B', A, F, E, C, A, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, A', C', E', F', A', F', B, D, C, B, F, D, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, D', F', B', C', D', B', A, F, E, C, A, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, A', C', E', F', A', F', B, D, C, B, F, D, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, C, E', C', E, D', F', B', C', D', B', A, F, E, C, A, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, F, B', F', B, A', C', E', F', A', F', A],
+
+Inverted: top center CW 120
+[A', F, A, F, E, C, A, B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', A', C', E', F', A', B, D, C, B, F, D, E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', D', F', B', C', D', B', F, A, F, E, C, A, B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', A', C', E', F', A', B, D, C, B, F, D, E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', D', F', B', C', D', B', F, A, F, E, C, A, B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', A', C', E', F', A', B, D, C, B, F, D, E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', D', F', B', C', D', B', F, A, F, E, C, A, B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', B', F, B, F', A', C', E', F', A', B, D, C, B, F, D, E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', E', C, E, C', D', F', B', C', D', B', A],
+
+42a379ca5ce16ccd5f2d394db09d623b
+c4e9683dd09b6437c86a613cc27689ec
+1344a1b6437291ca237a85df0b5f26b2
+4c7986f20db946738ce916d32c7598b7
+
+
+====
+backup:
+
+Four rotations:
+[E', B', E, B]x5,
+
+E,F,
+[E', B', E, B]x5,
+F',E',
+C,
+E,F,
+[B', E', B, E]x5,
+F',E',
+C',
+
+restructure:
+[E', B', E, B]x5,
+F',E',C,E,F,
+[B', E', B, E]x5,
+F',E',C',E,F,
+
+with setup:
+A,F',
+[E', B', E, B]x5,
+F',E',C,E,F,
+[B', E', B, E]x5,
+F',E',C',E,F,
+F,A',
+
+rotate 3x:
+D,C',
+[B', E', B, E]x5,
+C',B',F,B,C,
+[E', B', E, B]x5,
+C',B',F',B,C,
+C,D',
+
+
+two swaps and four rotations
+[E', C, E, C']x7,
+
+[E', C, E, C']x14,
+
+Two swaps
+[E', C, E, C']x21,
+
+
+[E', B', E, B]x5,
+B',
+[B',E', B, E]x5,
+B,
+
+
+Explanation:
+E',F',
+[E', C, E, C']x21,
+F,E,
+D',
+E',F',
+[C,E', C', E]x21,
+F,E,
+D,
+
+diff 3-cycle:
+F,E,F',
+[E', C, E, C']x21,
+F,E',F',
+[C,E', C', E]x21,
+
+rotated:
+B,A,B',
+[A', E, A, E']x21,
+B,A',B',
+[E, A', E', A]x21,
+
+downward 3-cycle:
+D',A,
+B,A,B',
+[A', E, A, E']x21,
+B,A',B',
+[E, A', E', A]x21,
+A',D,
+
+rotated 3x, upward 3-cycle
+A',D,
+E,D,E',
+[D', B, D, B']x21,
+E,D',E',
+[B, D', B', D]x21,
+D',A,
+
+
+
+[E', C, E, C'],
+A,
+[C, E', C', E],
+A',
+
+
+[B', E', C, E, C', A, C, E', C', E, A', B],
+E,
+[B', A, E', C, E, C', A', C, E', C', E, B],
+E',
+
+[B', E', C, E, C', A, C, E', C', E, A', B],
+E',
+[B', A, E', C, E, C', A', C, E', C', E, B],
+E,
+
+parity, based on:
+[E', C, E, C']x21,
+rotate x3
+[B', F, B, F']x21,
+
+downward:
+D,C,B,F,D,
+[E', C, E, C']x21,
+D',F',B',C',D',
+
+upward:
+A,F,E,C,A,
+[B', F, B, F']x21,
+A',C',E',F',A',
+
+upward with setup:
+E,A,F,E,C,A,
+[B', F, B, F']x21,
+A',C',E',F',A',E',
+
+whole parity: downward:
+D',
+[C,
+D,C,B,F,D,
+[E', C, E, C']x21,
+D',F',B',C',D',
+E,A,F,E,C,A,
+[B', F, B, F']x21,
+A',C',E',F',A',E'
+]x4,
+D,
+
+rotate 3x:
+
+A',
+[F,
+A,F,E,C,A,
+[B', F, B, F']x21,
+A',C',E',F',A',
+B,D,C,B,F,D,
+[E', C, E, C']x21,
+D',F',B',C',D',B'
+]x4,
+A,
+
