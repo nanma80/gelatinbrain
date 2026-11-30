@@ -19,19 +19,125 @@ d0886433c89e613dc28289ed135ea1bc
 437491d6236685e30bde26bf4ca386f2
 0db946738ce916d32c6798ce31e61a0a
 
+7.12.3
+be7ac45927b7e8625634f66b2fd09b64
+37ea9e663dc27689ece75ea0bc436e91
+dc397a8ff416d929b36679b4f226b945
+738ce916d32c6798ce31e51acb33e6b2
+
+7.12.3b
+faa5705fc9bb366efc27427885f40bd9
+26534c7a86f20db946878ce816d32c67
+98d431ef1ad634f619c632b1583db09e
+623bc497682fd09b6437c89e613ec2d1
 
 === to solve ===
 
 
 === solutions ===
+7.12.3b:
+Just like 7.12.3 but the pieces are spiraling CW.
+So, we know whether a triangle needs to be flipped. Also, no identical pieces any more. 
+The algos are as same as 7.12.3. Just need to use carefully.
+
+7.12.3b
+faa5705fc9bb366efc27427885f40bd9
+26534c7a86f20db946878ce816d32c67
+98d431ef1ad634f619c632b1583db09e
+623bc497682fd09b6437c89e613ec2d1
+
 7.12.3
+The permutation is as same as 7.12.2. Orientation is different
+Each rotation: flip 6 triangles, rotate 6 others
+Single rotation is possible. Single flip should not be possible.
+Because flipping is possible, there are some dup pieces
+
 First, try 7.12.2 algos
+
+====
+3-cycle:
+top left corner top side -> top left corner left side -> bottom center
+[E4, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E'4],
+
+Inverted:
+[E4, A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E'4],
+
+Parity swap two triangles: top left corner left side and bottom center
+[E5, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E'3],
+
+====
+Double flip:
+bottom center wrt up left, affecting top left left
+[E4, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E'4, D, E3, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E'3, D'],
+
+bottom center wrt up right, affecting top left left
+[E4, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E'4, C', D, E4, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E'4, D', C],
+
+bottom center wrt bottom, affecting top left left
+[E4, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E'4, C', D2, E', D', C, E4, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E'4, C', D, E, D'2, C],
+
+====
+Double rotation:
+bottom center CCW 120, affecting top left left
+[E4, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E'4, C', D2, E3, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E'3, D'2, C],
+
+Inverted: bottom center CW 120
+[C', D2, E3, A'3, D, A, D', F6, C', F6, D, A', D', A, F6, C, F6, A2, E'3, D'2, C, E4, A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E'4],
+
+===
+Single rotation:
+bottom center CCW 120
+[C', D, E4, A'3, D, A, D', F6, C', F6, D, A', D', A, F6, C, F6, A2, E'4, D, E3, A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E'3, D'2, C, D, E3, A'3, D, A, D', F6, C', F6, D, A', D', A, F6, C, F6, A2, E'3, D', E4, A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E'4],
+
+Inverted: bottom center CW 120
+[E4, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E'4, D, E3, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E'3, D', C', D2, E3, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E'3, D', E4, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E'4, D', C],
+
+
+
+7.12.3
+be7ac45927b7e8625634f66b2fd09b64
+37ea9e663dc27689ece75ea0bc436e91
+dc397a8ff416d929b36679b4f226b945
+738ce916d32c6798ce31e51acb33e6b2
+
+===
+backup:
+Double flip:
+[E4, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E'4],
+D,E',
+[E4, A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E'4],
+E,D',
+
+Double flip 2:
+[E4, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E'4],
+C',D,
+[E4, A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E'4],
+D',C,
+
+Double flip 3:
+[E4, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E'4],
+C',D2,E',D',C,
+[E4, A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E'4],
+C',D,E,D'2,C,
+
+Double rotation:
+[E4, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E'4],
+C',D2,E',
+[E4, A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E'4],
+E,D'2,C,
+
+Single rotation:
+[E4, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E'4, D, E', E4, A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E'4, E, D'],
+C',D,
+[D, E', E4, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E'4, E, D', E4, A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E'4],
+D',C,
+
 
 
 7.12.2
 Each move is a 12-cycle.
 All triangles in the same orbit
-Single rotation? unclear
+Single rotation? should not be possible
 
 Try permute intuitively as much as possible first, before using 3-cycles
 
