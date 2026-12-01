@@ -7,41 +7,11 @@ https://zqjxkvby.com/permuzzle/scoreboard.php
 https://twistypuzzles.com/forum/
 
 ===
-7.12.1
-42a379ca5ce16ccd5f2d394db09d623b
-c4e9683dd09b6437c86a613cc27689ec
-1344a1b6437291ca237a85df0b5f26b2
-4c7986f20db946738ce916d32c7598b7
-
-7.12.2
-47a17acc5aa02d4fdd230339c497682f
-d0886433c89e613dc28289ed135ea1bc
-437491d6236685e30bde26bf4ca386f2
-0db946738ce916d32c6798ce31e61a0a
-
-7.12.3
-be7ac45927b7e8625634f66b2fd09b64
-37ea9e663dc27689ece75ea0bc436e91
-dc397a8ff416d929b36679b4f226b945
-738ce916d32c6798ce31e51acb33e6b2
-
-7.12.3b
-faa5705fc9bb366efc27427885f40bd9
-26534c7a86f20db946878ce816d32c67
-98d431ef1ad634f619c632b1583db09e
-623bc497682fd09b6437c89e613ec2d1
-
-7.12.4
-5f2dfbcf59e26fcb59a478c832a7584f
-b0f46229c497682fd06f6436c89e613d
-c26c89e61340a1b3434a91ca23db85f7
-0bd926b34c7986f20db946738cfa16a0
-
-7.12.5
-ee2958c5ff6f5ad0f6a056cc9e613dc2
-7641ec145ea1bc436e65dc227a85f40b
-d93cb3467998f21db94f7395e96cd32d
-6798ce31e51acb34e619cd32a7524f06
+3.1.29b
+c0b21a879a0fcc461e958807d32c6798
+ce7de510cb34e619cdc6a7594fb09d62
+3bde97632fd19b6837c79e4c3d4e7688
+ec135ea1bc436e91dc237a85f402d90e
 
 === to solve ===
 
@@ -60,11 +30,18 @@ Piece types:
 1. Solve face center, edge, corners, just like a Rubik's cube
 2. solve triangles.
 Opposite face 3-cycle
-top front -> top FR -> bottom BL
+top R -> top FR -> bottom BL
 [D, L'2, U, F', U'3, F, U'4, F', U', F, U', L2, D'],
 
 Inverted:
 [D, L'2, U, F', U, F, U4, F', U3, F, U', L2, D'],
+
+mirror wrt FR edge:
+top F -> top FR -> bottom BL
+[D', B2, U', R, U3, R', U4, R, U, R', U, B'2, D],
+
+Inverted Mirror (cube; plane containing FR, BL edges):
+[D', B2, U', R, U', R', U'4, R, U'3, R', U, B'2, D],
 
 Same face 3-cycle
 top right -> top FR -> top front: <---
@@ -75,11 +52,12 @@ Inverted: --->
 
 3. solve pentagons
 Opposite face 3-cycle
-top RF -> top FR -> bottom LB
-[D'2, B', L'4, R, U', B'4, R, B'4, R', U, F, U', R, B'4, R', B'4, U, F', R', L'4, B, D2],
+top FL -> top FR -> bottom BL
+[D, U', D'2, B', L'4, R, F, U', B'4, R, B'4, R', U, F', U', R, B'4, R', B'4, U, R', L'4, B, D2, U, D'],
 
 Inverted:
-[D'2, B', L4, R, F, U', B4, R, B4, R', U, F', U', R, B4, R', B4, U, R', L4, B, D2],
+[D, U', D'2, B', L4, R, U', B4, R, B4, R', U, F, U', R, B4, R', B4, U, F', R', L4, B, D2, U, D'],
+
 
 Same face 3-cycle:
 top RB -> top RF -> top FR: <----
@@ -90,7 +68,8 @@ Inverted: ---->
 
 Parity? Is it possible to swap two pieces? I guess no?
 4. solve circular sectors
-Opposite face 3-cycle: 
+Opposite face 3-cycle:
+top F -> top FR -> bottom BL
 [B', L'3, D'2, R', U3, R, U'4, R3, D, R'4, D', R, U'4, R', U'4, D, R'4, D', R'4, U, R, D2, L3, B],
 
 Inverted:
@@ -103,6 +82,11 @@ top FR -> top F -> top FL: <----
 Inverted: ---->
 [L2, B', L'3, D'2, R', U3, R, U4, R3, D, R4, D', R, U4, R', U4, D, R4, D', R4, U, R, D2, L3, B, L'2],
 
+3.1.29b
+c0b21a879a0fcc461e958807d32c6798
+ce7de510cb34e619cdc6a7594fb09d62
+3bde97632fd19b6837c79e4c3d4e7688
+ec135ea1bc436e91dc237a85f402d90e
 
 
 
@@ -130,6 +114,13 @@ D,
 [F', R, U4, R', U4, F],
 D',
 
+solve pentagons
+Opposite face 3-cycle. Pieces choice isn't ideal
+top RF -> top FR -> bottom LB
+[D'2, B', L'4, R, U', B'4, R, B'4, R', U, F, U', R, B'4, R', B'4, U, F', R', L'4, B, D2],
+
+Inverted:
+[D'2, B', L4, R, F, U', B4, R, B4, R', U, F', U', R, B4, R', B4, U, R', L4, B, D2],
 
 
 7.12.5:
