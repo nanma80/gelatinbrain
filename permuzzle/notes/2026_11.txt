@@ -31,10 +31,295 @@ faa5705fc9bb366efc27427885f40bd9
 98d431ef1ad634f619c632b1583db09e
 623bc497682fd09b6437c89e613ec2d1
 
+7.12.4
+5f2dfbcf59e26fcb59a478c832a7584f
+b0f46229c497682fd06f6436c89e613d
+c26c89e61340a1b3434a91ca23db85f7
+0bd926b34c7986f20db946738cfa16a0
+
+7.12.5
+ee2958c5ff6f5ad0f6a056cc9e613dc2
+7641ec145ea1bc436e65dc227a85f40b
+d93cb3467998f21db94f7395e96cd32d
+6798ce31e51acb34e619cd32a7524f06
+
 === to solve ===
 
 
 === solutions ===
+7.12.5:
+Check 7.12.2
+Each move is a 12-cycle.
+All triangles in the same orbit
+From each move, each moving triangle rotates by 1/12 round.
+Parity situation is unclear.
+Single 60 deg rotation is probably possible.
+
+Try permute intuitively as much as possible first, before using 3-cycles
+
+3-cycle:
+top left corner top side -> top left corner left side -> bottom center
+[E4, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E'4],
+
+Inverted:
+[E4, A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E'4],
+
+Parity swap two triangles: top left corner left side and bottom center, also rotating a piece by 30
+[E5, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E'3],
+
+Double rotation by 30:
+bottom center CCW 30, affecting top left left
+[E4, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E'5, D', E5, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E'5, D, E],
+
+Inverted: bottom center CW 30
+[E', D', E5, A'3, D, A, D', F6, C', F6, D, A', D', A, F6, C, F6, A2, E'5, D, E5, A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E'4],
+
+Double rotation by 60:
+bottom center CCW 60, affecting top left left
+[E4, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E'4, C, E5, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E'5, C'],
+
+Inverted: bottom center CW 60
+[C, E5, A'3, D, A, D', F6, C', F6, D, A', D', A, F6, C, F6, A2, E'5, C', E4, A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E'4],
+
+General rotation algo: replace 5 after D and D' by any number n. CW n * 30 deg, or n/12 rounds.
+[E4, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E'5, 
+D'5, 
+E5, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E'5, 
+D5, 
+E],
+
+[E4, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E'5, 
+D'4,
+E5, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E'5, 
+D4,
+E],
+
+
+Parity: single rotation by 60:
+Parity swap done twice:
+bottom center CCW 60
+[C2, E3, A'3, D, A, D', F6, C', F6, D, A', D', A, F6, C, F6, A2, E', A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E', A'3, D, A, D', F6, C', F6, D, A', D', A, F6, C, F6, A2, E', A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E', A'3, D, A, D', F6, C', F6, D, A', D', A, F6, C, F6, A2, E', A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E', A'3, D, A, D', F6, C', F6, D, A', D', A, F6, C, F6, A2, E', A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E', A'3, D, A, D', F6, C', F6, D, A', D', A, F6, C, F6, A2, E', A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E', A'3, D, A, D', F6, C', F6, D, A', D', A, F6, C, F6, A2, E', A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E'2, A'3, D, A, D', F6, C', F6, D, A', D', A, F6, C, F6, A2, E', A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E', A'3, D, A, D', F6, C', F6, D, A', D', A, F6, C, F6, A2, E', A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E', A'3, D, A, D', F6, C', F6, D, A', D', A, F6, C, F6, A2, E', A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E', A'3, D, A, D', F6, C', F6, D, A', D', A, F6, C, F6, A2, E', A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E', A'3, D, A, D', F6, C', F6, D, A', D', A, F6, C, F6, A2, E', A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E', A'3, D, A, D', F6, C', F6, D, A', D', A, F6, C, F6, A2, E', A'2, F6, C', F6, A', D, A, D', F6, C, F6, D, A', D', A3, E'5, C'2],
+
+Inverted: bottom center CW 60
+[C2, E5, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E2, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E, A'3, D, A, D', F'6, C', F'6, D, A', D', A, F'6, C, F'6, A2, E, A'2, F'6, C', F'6, A', D, A, D', F'6, C, F'6, D, A', D', A3, E'3, C'2],
+
+7.12.5
+ee2958c5ff6f5ad0f6a056cc9e613dc2
+7641ec145ea1bc436e65dc227a85f40b
+d93cb3467998f21db94f7395e96cd32d
+6798ce31e51acb34e619cd32a7524f06
+
+
+7.12.4:
+Each move has two 6-cycles. Each piece has 6 orientations
+The center rotates, so a single rotation should be possible.
+All triangles belong to two orbits: upward pointing triangles and downward pointing triangles.
+The parity of two orbits are the same. Single orbit can have an odd perm (parity)
+When the perm parity is fixed, there should not be any single 60 rotation (parities are dependent).
+A single 120 rotation is possible
+Two single 60 rotations in both orbits is also possible.
+
+3-cycle, downward pointing triangles
+Top left -> bottom center -> top right
+[D3, F, D3, F3, B', E, B, E', F3, D3, B, D3, F3, E, B', E', B, F3, D3, B', F', B, D3, F3, B', E, B, E', F3, D3, B', D3, F3, E, B', E', B, F3],
+
+Inverted:
+[F'3, B', E, B, E', F'3, D'3, B, D'3, F'3, E, B', E', B, F'3, D'3, B', F, B, D'3, F'3, B', E, B, E', F'3, D'3, B', D'3, F'3, E, B', E', B, F'3, D'3, F', D'3],
+
+3-cycle, upward pointing triangles
+bottom left -> top center -> bottom right
+[C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C, E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'3, C', A'3],
+
+Inverted:
+[A3, C, A3, C3, E', B, E, B', C3, A3, E, A3, C3, B, E', B', E, C3, A3, E', C', E, A3, C3, E', B, E, B', C3, A3, E', A3, C3, B, E', B', E, C3],
+
+======
+Parity:
+Both orbits swap. One piece does a 60 deg rotation
+[C, A'3, C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C', B, C, E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'3, C', B, C, A'3, C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C', B, C, E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'3, C', B, C, A'3, C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C', B, C, E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'3, C', B2],
+
+======
+Double rotation by 60 deg
+Downward bottom center CCW 60, affecting top left
+[D'3, F, D'3, F'3, B', E, B, E', F'3, D'3, B, D'3, F'3, E, B', E', B, F'3, D'3, B', F', B, D'3, F'3, B', E, B, E', F'3, D'3, B', D'3, F'3, E, B', E', B, F'3, E', D2, F'3, B', E, B, E', F'3, D'3, B, D'3, F'3, E, B', E', B, F'3, D'3, B', F, B, D'3, F'3, B', E, B, E', F'3, D'3, B', D'3, F'3, E, B', E', B, F'3, D'3, F', D, E],
+
+Inverted: Downward bottom center CW 60
+[E', D', F, D3, F3, B', E, B, E', F3, D3, B, D3, F3, E, B', E', B, F3, D3, B', F', B, D3, F3, B', E, B, E', F3, D3, B', D3, F3, E, B', E', B, F3, D'2, E, F3, B', E, B, E', F3, D3, B, D3, F3, E, B', E', B, F3, D3, B', F, B, D3, F3, B', E, B, E', F3, D3, B', D3, F3, E, B', E', B, F3, D3, F', D3],
+
+Upward top center CCW 60, affecting bottom left
+[C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C, E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'3, C', A'3, B', A', C, A'3, C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C', E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'2, B],
+
+Inverted: Upward top center CW 60
+[B', A2, C3, E', B, E, B', C3, A3, E, A3, C3, B, E', B', E, C3, A3, E', C, E, A3, C3, E', B, E, B', C3, A3, E', A3, C3, B, E', B', E, C3, A3, C', A, B, A3, C, A3, C3, E', B, E, B', C3, A3, E, A3, C3, B, E', B', E, C3, A3, E', C', E, A3, C3, E', B, E, B', C3, A3, E', A3, C3, B, E', B', E, C3],
+
+=====
+Double rotation by 120 deg
+Downward bottom center CCW 120, affecting top left
+[D'3, F, D'3, F'3, B', E, B, E', F'3, D'3, B, D'3, F'3, E, B', E', B, F'3, D'3, B', F', B, D'3, F'3, B', E, B, E', F'3, D'3, B', D'3, F'3, E, B', E', B, F'3, E', D2, E', D2, F'3, B', E, B, E', F'3, D'3, B, D'3, F'3, E, B', E', B, F'3, D'3, B', F, B, D'3, F'3, B', E, B, E', F'3, D'3, B', D'3, F'3, E, B', E', B, F'3, D'3, F', D, E, D'2, E],
+
+Inverted: Downward bottom center CW 120
+[E', D2, E', D', F, D3, F3, B', E, B, E', F3, D3, B, D3, F3, E, B', E', B, F3, D3, B', F', B, D3, F3, B', E, B, E', F3, D3, B', D3, F3, E, B', E', B, F3, D'2, E, D'2, E, F3, B', E, B, E', F3, D3, B, D3, F3, E, B', E', B, F3, D3, B', F, B, D3, F3, B', E, B, E', F3, D3, B', D3, F3, E, B', E', B, F3, D3, F', D3],
+
+Upward top center CCW 120, affecting bottom left
+[C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C, E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'3, C', A'3, B', A2, B', A', C, A'3, C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C', E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'2, B, A'2, B],
+
+Inverted: Upward top center CW 120
+[B', A2, B', A2, C3, E', B, E, B', C3, A3, E, A3, C3, B, E', B', E, C3, A3, E', C, E, A3, C3, E', B, E, B', C3, A3, E', A3, C3, B, E', B', E, C3, A3, C', A, B, A'2, B, A3, C, A3, C3, E', B, E, B', C3, A3, E, A3, C3, B, E', B', E, C3, A3, E', C', E, A3, C3, E', B, E, B', C3, A3, E', A3, C3, B, E', B', E, C3],
+
+=====
+Double rotation by 180:
+Downward: bottom center 180
+[D'3, F, D'3, F'3, B', E, B, E', F'3, D'3, B, D'3, F'3, E, B', E', B, F'3, D'3, B', F', B, D'3, F'3, B', E, B, E', F'3, D'3, B', D'3, F'3, E, B', E', B, F'3, E', D2, E', D2, E', D2, F'3, B', E, B, E', F'3, D'3, B, D'3, F'3, E, B', E', B, F'3, D'3, B', F, B, D'3, F'3, B', E, B, E', F'3, D'3, B', D'3, F'3, E, B', E', B, F'3, D'3, F', D, E, D'2, E, D'2, E],
+
+Upward: top center 180
+[C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C, E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'3, C', A'3, B', A2, B', A2, B', A', C, A'3, C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C', E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'2, B, A'2, B, A'2, B],
+
+====
+Single rotation by 120:
+Downward: bottom center CCW 120
+[D2, E', F, D3, F3, B', E, B, E', F3, D3, B, D3, F3, E, B', E', B, F3, D3, B', F', E', F, B, D3, F3, B', E, B, E', F3, D3, B', D3, F3, E, B', E', B, F3, D3, F', E', F, D3, F3, B', E, B, E', F3, D3, B, D3, F3, E, B', E', B, F3, D3, B', F', E', F, B, D3, F3, B', E, B, E', F3, D3, B', D3, F3, E, B', E', B, F3, D3, F', E', F, D3, F3, B', E, B, E', F3, D3, B, D3, F3, E, B', E', B, F3, D3, B', F', E', F, B, D3, F3, B', E, B, E', F3, D3, B', D3, F3, E, B', E', B, F3, D3, F', E', F, D3, F3, B', E, B, E', F3, D3, B, D3, F3, E, B', E', B, F3, D3, B', F', E', F, B, D3, F3, B', E, B, E', F3, D3, B', D3, F3, E, B', E', B, F3, D3, F', E', F, D3, F3, B', E, B, E', F3, D3, B, D3, F3, E, B', E', B, F3, D3, B', F', E', F, B, D3, F3, B', E, B, E', F3, D3, B', D3, F3, E, B', E', B, F3, D3, F', E', F, D3, F3, B', E, B, E', F3, D3, B, D3, F3, E, B', E', B, F3, D3, B', F', E', F, B, D3, F3, B', E, B, E', F3, D3, B', D3, F3, E, B', E', B, F3, D3, F', E', F, D3, F3, B', E, B, E', F3, D3, B, D3, F3, E, B', E', B, F3, D3, B', F', E', F, B, D3, F3, B', E, B, E', F3, D3, B', D3, F3, E, B', E', B, F3, D3, F', D'2],
+
+Inverted: bottom center CW 120
+[D2, F, D'3, F'3, B', E, B, E', F'3, D'3, B, D'3, F'3, E, B', E', B, F'3, D'3, B', F', E, F, B, D'3, F'3, B', E, B, E', F'3, D'3, B', D'3, F'3, E, B', E', B, F'3, D'3, F', E, F, D'3, F'3, B', E, B, E', F'3, D'3, B, D'3, F'3, E, B', E', B, F'3, D'3, B', F', E, F, B, D'3, F'3, B', E, B, E', F'3, D'3, B', D'3, F'3, E, B', E', B, F'3, D'3, F', E, F, D'3, F'3, B', E, B, E', F'3, D'3, B, D'3, F'3, E, B', E', B, F'3, D'3, B', F', E, F, B, D'3, F'3, B', E, B, E', F'3, D'3, B', D'3, F'3, E, B', E', B, F'3, D'3, F', E, F, D'3, F'3, B', E, B, E', F'3, D'3, B, D'3, F'3, E, B', E', B, F'3, D'3, B', F', E, F, B, D'3, F'3, B', E, B, E', F'3, D'3, B', D'3, F'3, E, B', E', B, F'3, D'3, F', E, F, D'3, F'3, B', E, B, E', F'3, D'3, B, D'3, F'3, E, B', E', B, F'3, D'3, B', F', E, F, B, D'3, F'3, B', E, B, E', F'3, D'3, B', D'3, F'3, E, B', E', B, F'3, D'3, F', E, F, D'3, F'3, B', E, B, E', F'3, D'3, B, D'3, F'3, E, B', E', B, F'3, D'3, B', F', E, F, B, D'3, F'3, B', E, B, E', F'3, D'3, B', D'3, F'3, E, B', E', B, F'3, D'3, F', E, F, D'3, F'3, B', E, B, E', F'3, D'3, B, D'3, F'3, E, B', E', B, F'3, D'3, B', F', E, F, B, D'3, F'3, B', E, B, E', F'3, D'3, B', D'3, F'3, E, B', E', B, F'3, D'3, F', E, D'2],
+
+Upward: top center CCW 120
+[A2, B', C, A3, C3, E', B, E, B', C3, A3, E, A3, C3, B, E', B', E, C3, A3, E', C', B', C, E, A3, C3, E', B, E, B', C3, A3, E', A3, C3, B, E', B', E, C3, A3, C', B', C, A3, C3, E', B, E, B', C3, A3, E, A3, C3, B, E', B', E, C3, A3, E', C', B', C, E, A3, C3, E', B, E, B', C3, A3, E', A3, C3, B, E', B', E, C3, A3, C', B', C, A3, C3, E', B, E, B', C3, A3, E, A3, C3, B, E', B', E, C3, A3, E', C', B', C, E, A3, C3, E', B, E, B', C3, A3, E', A3, C3, B, E', B', E, C3, A3, C', B', C, A3, C3, E', B, E, B', C3, A3, E, A3, C3, B, E', B', E, C3, A3, E', C', B', C, E, A3, C3, E', B, E, B', C3, A3, E', A3, C3, B, E', B', E, C3, A3, C', B', C, A3, C3, E', B, E, B', C3, A3, E, A3, C3, B, E', B', E, C3, A3, E', C', B', C, E, A3, C3, E', B, E, B', C3, A3, E', A3, C3, B, E', B', E, C3, A3, C', B', C, A3, C3, E', B, E, B', C3, A3, E, A3, C3, B, E', B', E, C3, A3, E', C', B', C, E, A3, C3, E', B, E, B', C3, A3, E', A3, C3, B, E', B', E, C3, A3, C', B', C, A3, C3, E', B, E, B', C3, A3, E, A3, C3, B, E', B', E, C3, A3, E', C', B', C, E, A3, C3, E', B, E, B', C3, A3, E', A3, C3, B, E', B', E, C3, A3, C', A'2],
+
+Inverted: top center CW 120
+[A2, C, A'3, C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C', B, C, E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'3, C', B, C, A'3, C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C', B, C, E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'3, C', B, C, A'3, C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C', B, C, E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'3, C', B, C, A'3, C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C', B, C, E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'3, C', B, C, A'3, C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C', B, C, E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'3, C', B, C, A'3, C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C', B, C, E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'3, C', B, C, A'3, C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C', B, C, E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'3, C', B, A'2],
+
+====
+Parity:
+Both orbits even perm, two 60 rotations in both orbits.
+This is needed when we need a single 60 deg rotation from one of the orbits
+After using this algo, need to resolve the perm
+[C, A'3, C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C', B, C, E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'3, C', B, C, A'3, C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C', B, C, E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'3, C', B, C, A'3, C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C', B, C, E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'3, C', B2, F, D'3, F'3, B', E, B, E', F'3, D'3, B, D'3, F'3, E, B', E', B, F'3, D'3, B', F', E, F, B, D'3, F'3, B', E, B, E', F'3, D'3, B', D'3, F'3, E, B', E', B, F'3, D'3, F', E, F, D'3, F'3, B', E, B, E', F'3, D'3, B, D'3, F'3, E, B', E', B, F'3, D'3, B', F', E, F, B, D'3, F'3, B', E, B, E', F'3, D'3, B', D'3, F'3, E, B', E', B, F'3, D'3, F', E, F, D'3, F'3, B', E, B, E', F'3, D'3, B, D'3, F'3, E, B', E', B, F'3, D'3, B', F', E, F, B, D'3, F'3, B', E, B, E', F'3, D'3, B', D'3, F'3, E, B', E', B, F'3, D'3, F', E2],
+
+7.12.4
+5f2dfbcf59e26fcb59a478c832a7584f
+b0f46229c497682fd06f6436c89e613d
+c26c89e61340a1b3434a91ca23db85f7
+0bd926b34c7986f20db946738cfa16a0
+
+====
+backup:
+Original:
+[A'3, C'3, E', B, E, B', C'3, A'3],
+
+Inverted:
+[A3, C3, B, E', B', E, C3, A3],
+
+Two 3-cycles:
+[A'3, C'3, E', B, E, B', C'3, A'3],E,
+[A3, C3, B, E', B', E, C3, A3],E',
+
+3-cycle upward:
+A3,
+[A'3, C'3, E', B, E, B', C'3, A'3],E,
+[A3, C3, B, E', B', E, C3, A3],E',
+C,
+E,[A'3, C'3, E', B, E, B', C'3, A'3],
+E',[A3, C3, B, E', B', E, C3, A3],
+C',
+A'3,
+
+rotate 3x, downward 3-cycle
+D3,
+[D'3, F'3, B', E, B, E', F'3, D'3],B,
+[D3, F3, E, B', E', B, F3, D3],B',
+F,
+B,[D'3, F'3, B', E, B, E', F'3, D'3],
+B',[D3, F3, E, B', E', B, F3, D3],
+F',
+D'3,
+
+Double rotate by 60 deg:
+[D3, F, D3, F3, B', E, B, E', F3, D3, B, D3, F3, E, B', E', B, F3, D3, B', F', B, D3, F3, B', E, B, E', F3, D3, B', D3, F3, E, B', E', B, F3],
+E',D2,
+[F'3, B', E, B, E', F'3, D'3, B, D'3, F'3, E, B', E', B, F'3, D'3, B', F, B, D'3, F'3, B', E, B, E', F'3, D'3, B', D'3, F'3, E, B', E', B, F'3, D'3, F', D'3],
+D'2,E,
+
+upward:
+[C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C, E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'3, C', A'3],
+B',A2,
+[A3, C, A3, C3, E', B, E, B', C3, A3, E, A3, C3, B, E', B', E, C3, A3, E', C', E, A3, C3, E', B, E, B', C3, A3, E', A3, C3, B, E', B', E, C3],
+A'2,B,
+
+by 120:
+[D3, F, D3, F3, B', E, B, E', F3, D3, B, D3, F3, E, B', E', B, F3, D3, B', F', B, D3, F3, B', E, B, E', F3, D3, B', D3, F3, E, B', E', B, F3],
+E',D2,E',D2,
+[F'3, B', E, B, E', F'3, D'3, B, D'3, F'3, E, B', E', B, F'3, D'3, B', F, B, D'3, F'3, B', E, B, E', F'3, D'3, B', D'3, F'3, E, B', E', B, F'3, D'3, F', D'3],
+D'2,E,D'2,E,
+
+[C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C, E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'3, C', A'3],
+B',A2,B',A2,
+[A3, C, A3, C3, E', B, E, B', C3, A3, E, A3, C3, B, E', B', E, C3, A3, E', C', E, A3, C3, E', B, E, B', C3, A3, E', A3, C3, B, E', B', E, C3],
+A'2,B,A'2,B,
+
+by 180:
+[D3, F, D3, F3, B', E, B, E', F3, D3, B, D3, F3, E, B', E', B, F3, D3, B', F', B, D3, F3, B', E, B, E', F3, D3, B', D3, F3, E, B', E', B, F3],
+E',D2,E',D2,E',D2,
+[F'3, B', E, B, E', F'3, D'3, B, D'3, F'3, E, B', E', B, F'3, D'3, B', F, B, D'3, F'3, B', E, B, E', F'3, D'3, B', D'3, F'3, E, B', E', B, F'3, D'3, F', D'3],
+D'2,E,D'2,E,D'2,E,
+
+[C'3, E', B, E, B', C'3, A'3, E, A'3, C'3, B, E', B', E, C'3, A'3, E', C, E, A'3, C'3, E', B, E, B', C'3, A'3, E', A'3, C'3, B, E', B', E, C'3, A'3, C', A'3],
+B',A2,B',A2,B',A2,
+[A3, C, A3, C3, E', B, E, B', C3, A3, E, A3, C3, B, E', B', E, C3, A3, E', C', E, A3, C3, E', B, E, B', C3, A3, E', A3, C3, B, E', B', E, C3],
+A'2,B,A'2,B,A'2,B,
+
+Parity study:
+Single 120 deg rotation:
+[C,
+[A'3, C'3, E', B, E, B', C'3, A'3],E,
+[A3, C3, B, E', B', E, C3, A3],E',
+C',
+B,
+C,
+E,[A'3, C'3, E', B, E, B', C'3, A'3],
+E',[A3, C3, B, E', B', E, C3, A3],
+C',
+B]x7,
+
+[
+    F,
+    [D'3, F'3, B', E, B, E', F'3, D'3],B,
+    [D3, F3, E, B', E', B, F3, D3],B',
+    F',
+    E,
+    F,
+    B,[D'3, F'3, B', E, B, E', F'3, D'3],
+    B',[D3, F3, E, B', E', B, F3, D3],
+    F',
+    E
+]x7,
+
+parity of both orbits:
+[C,
+[A'3, C'3, E', B, E, B', C'3, A'3],E,
+[A3, C3, B, E', B', E, C3, A3],E',
+C',
+B,
+C,
+E,[A'3, C'3, E', B, E, B', C'3, A'3],
+E',[A3, C3, B, E', B', E, C3, A3],
+C',
+B]x3,
+B,
+
+[
+    F,
+    [D'3, F'3, B', E, B, E', F'3, D'3],B,
+    [D3, F3, E, B', E', B, F3, D3],B',
+    F',
+    E,
+    F,
+    B,[D'3, F'3, B', E, B, E', F'3, D'3],
+    B',[D3, F3, E, B', E', B, F3, D3],
+    F',
+    E
+]x3,
+E,
+
 7.12.3b:
 Just like 7.12.3 but the pieces are spiraling CW.
 So, we know whether a triangle needs to be flipped. Also, no identical pieces any more. 
