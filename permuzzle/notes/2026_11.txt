@@ -47,6 +47,91 @@ d93cb3467998f21db94f7395e96cd32d
 
 
 === solutions ===
+3.1.29b:
+The original solution of 3.1.29 was in google drive, but is lost.
+Piece types:
+- octagons. Face centers. don't move. Need to orient correctly
+- edge pieces. Like Rubik's cube
+- corner pieces. Like Rubik's cube
+- small triangles. 3-cycle affecting the next two types
+- pentagons. 3-cycle affecting circular sectors
+- circular sectors. can be permuted without side effects
+
+1. Solve face center, edge, corners, just like a Rubik's cube
+2. solve triangles.
+Opposite face 3-cycle
+top front -> top FR -> bottom BL
+[D, L'2, U, F', U'3, F, U'4, F', U', F, U', L2, D'],
+
+Inverted:
+[D, L'2, U, F', U, F, U4, F', U3, F, U', L2, D'],
+
+Same face 3-cycle
+top right -> top FR -> top front: <---
+[F'2, U'2, F'2, U, R', U'3, R, U'4, R', U', R, U', F2, U2, F2],
+
+Inverted: --->
+[F'2, U'2, F'2, U, R', U, R, U4, R', U3, R, U', F2, U2, F2],
+
+3. solve pentagons
+Opposite face 3-cycle
+top RF -> top FR -> bottom LB
+[D'2, B', L'4, R, U', B'4, R, B'4, R', U, F, U', R, B'4, R', B'4, U, F', R', L'4, B, D2],
+
+Inverted:
+[D'2, B', L4, R, F, U', B4, R, B4, R', U, F', U', R, B4, R', B4, U, R', L4, B, D2],
+
+Same face 3-cycle:
+top RB -> top RF -> top FR: <----
+[F'2, U', D'2, L', F'4, B, U', L'4, B, L'4, B', U, R, U', B, L'4, B', L'4, U, R', B', F'4, L, D2, U, F2],
+
+Inverted: ---->
+[F'2, U', D'2, L', F4, B, R, U', L4, B, L4, B', U, R', U', B, L4, B', L4, U, B', F4, L, D2, U, F2],
+
+Parity? Is it possible to swap two pieces? I guess no?
+4. solve circular sectors
+Opposite face 3-cycle: 
+[B', L'3, D'2, R', U3, R, U'4, R3, D, R'4, D', R, U'4, R', U'4, D, R'4, D', R'4, U, R, D2, L3, B],
+
+Inverted:
+[B', L'3, D'2, R', U', R4, D, R4, D', U4, R, U4, R', D, R4, D', R'3, U4, R', U'3, R, D2, L3, B],
+
+same face 3-cycle:
+top FR -> top F -> top FL: <----
+[L2, B', L'3, D'2, R', U', R'4, D, R'4, D', U'4, R, U'4, R', D, R'4, D', R'3, U'4, R', U'3, R, D2, L3, B, L'2],
+
+Inverted: ---->
+[L2, B', L'3, D'2, R', U3, R, U4, R3, D, R4, D', R, U4, R', U4, D, R4, D', R4, U, R, D2, L3, B, L'2],
+
+
+
+
+backup:
+triangle 3-cycle, affecting pentagons and sectors
+[U'4, R, U'4, R'],
+
+Inverted:
+[R, U4, R', U4],
+
+[R'4, D, R'4, D'],
+
+Inverted:
+[D, R4, D', R4],
+
+small circular sector 3-cycle. no side effects
+[U'4, R, U'4, R'],
+[R'4, D, R'4, D'],
+[R, U4, R', U4],
+[D, R4, D', R4],
+
+pentagon 3-cycle, affecting circular sectors
+[F', U'4, R, U'4, R', F],
+D,
+[F', R, U4, R', U4, F],
+D',
+
+
+
 7.12.5:
 Check 7.12.2
 Each move is a 12-cycle.
